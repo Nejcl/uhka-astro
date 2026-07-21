@@ -1,0 +1,51 @@
+---
+import { languages } from '../i18n/ui';
+
+interface Props {
+  currentLang: string;
+}
+
+const { currentLang } = Astro.props;
+---
+
+<div class="language-switcher">
+  {Object.entries(languages).map(([lang, label]) => (
+    <a 
+      href={lang === 'sl' ? '/' : `/${lang}/`}
+      class={`lang-link ${currentLang === lang ? 'active' : ''}`}
+      aria-label={`Switch to ${label}`}
+    >
+      {lang.toUpperCase()}
+    </a>
+  ))}
+</div>
+
+<style>
+  .language-switcher {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+  
+  .lang-link {
+    padding: 0.5rem 0.75rem;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+  }
+  
+  .lang-link:hover {
+    color: var(--primary-color);
+    background: rgba(102, 126, 234, 0.1);
+  }
+  
+  .lang-link.active {
+    color: white;
+    background: var(--primary-gradient);
+    border-color: var(--primary-color);
+  }
+</style>

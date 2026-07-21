@@ -1,0 +1,45 @@
+# Enable rewrite engine
+RewriteEngine On
+
+# Force HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Redirect secondary domain (gospodinjskiservis.si) to primary (gospodinjski-servis.si)
+# This prevents duplicate content issues (SEO)
+RewriteCond %{HTTP_HOST} ^gospodinjskiservis\.si$ [NC,OR]
+RewriteCond %{HTTP_HOST} ^www\.gospodinjskiservis\.si$ [NC]
+RewriteRule ^(.*)$ https://gospodinjski-servis.si/$1 [R=301,L]
+
+# Force non-www for primary domain (optional, consistent URL)
+RewriteCond %{HTTP_HOST} ^www\.gospodinjski-servis\.si$ [NC]
+RewriteRule ^(.*)$ https://gospodinjski-servis.si/$1 [R=301,L]
+
+# Redirect old paths
+RewriteRule ^domv/?$ / [R=301,L]
+RewriteRule ^index\.php$ / [R=301,L]
+RewriteRule ^home/?$ / [R=301,L]
+
+# Handle 404 errors by redirecting to homepage
+ErrorDocument 404 https://gospodinjski-servis.si/
+
+# Enable compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>
+
+# Browser caching
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpg "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/gif "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType text/javascript "access plus 1 month"
+  # HTML files should not be cached or cached for short time to ensure updates are seen
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>

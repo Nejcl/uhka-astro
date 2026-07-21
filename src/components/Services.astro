@@ -1,0 +1,230 @@
+---
+interface Props {
+  lang?: string;
+  t?: (key: string) => string;
+}
+
+const { lang = 'sl', t = (key: string) => key } = Astro.props;
+
+const services = [
+  {
+    titleKey: 'services.service1.title',
+    descriptionKey: 'services.service1.description',
+    featureKeys: [
+      'services.service1.feature1',
+      'services.service1.feature2',
+      'services.service1.feature3',
+      'services.service1.feature4',
+      'services.service1.feature5',
+      'services.service1.feature6'
+    ]
+  },
+  {
+    titleKey: 'services.service2.title',
+    descriptionKey: 'services.service2.description',
+    featureKeys: [
+      'services.service2.feature1',
+      'services.service2.feature2',
+      'services.service2.feature3',
+      'services.service2.feature4',
+      'services.service2.feature5',
+      'services.service2.feature6'
+    ]
+  },
+  {
+    titleKey: 'services.service3.title',
+    descriptionKey: 'services.service3.description',
+    featureKeys: [
+      'services.service3.feature1',
+      'services.service3.feature2',
+      'services.service3.feature3',
+      'services.service3.feature4',
+      'services.service3.feature5'
+    ]
+  },
+  {
+    titleKey: 'services.service4.title',
+    descriptionKey: 'services.service4.description',
+    featureKeys: [
+      'services.service4.feature1',
+      'services.service4.feature2',
+      'services.service4.feature3',
+      'services.service4.feature4',
+      'services.service4.feature5'
+    ]
+  }
+];
+---
+
+<section class="services" id="storitve">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="fade-in-up">{t('services.title')}</h2>
+      <p class="section-subtitle fade-in-up">
+        {t('services.subtitle')}
+      </p>
+    </div>
+    
+    <div class="services-grid">
+      {services.map((service, index) => (
+        <div class="service-card fade-in-up" style={`animation-delay: ${index * 0.1}s;`}>
+          <div class="service-header">
+            <h3>{t(service.titleKey)}</h3>
+          </div>
+          <p class="service-description">{t(service.descriptionKey)}</p>
+          <ul class="service-features">
+            {service.featureKeys.map(featureKey => (
+              <li>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                {t(featureKey)}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .services {
+    padding: var(--spacing-xl) 0;
+    background: white;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .services::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 1400px;
+    height: 100%;
+    background: radial-gradient(circle at 50% 0%, rgba(102, 126, 234, 0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  
+  .section-header {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+    position: relative;
+    z-index: 1;
+  }
+  
+  .section-header h2 {
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    margin-bottom: 1rem;
+  }
+  
+  .section-subtitle {
+    font-size: 1.25rem;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .service-card {
+    background: white;
+    padding: 2.5rem;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-base);
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--primary-gradient);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--transition-base);
+  }
+  
+  .service-card:hover::before {
+    transform: scaleX(1);
+  }
+  
+  .service-card:hover {
+    transform: translateY(-12px);
+    box-shadow: var(--shadow-xl);
+    border-color: rgba(102, 126, 234, 0.2);
+  }
+  
+  .service-header {
+    margin-bottom: 1.5rem;
+  }
+  
+  .service-header h3 {
+    font-size: 1.75rem;
+    color: var(--text-dark);
+    margin-bottom: 0;
+  }
+  
+  .service-description {
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+  }
+  
+  .service-features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  .service-features li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 0;
+    color: var(--text-dark);
+    font-weight: 500;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  }
+  
+  .service-features li:last-child {
+    border-bottom: none;
+  }
+  
+  .service-features svg {
+    width: 20px;
+    height: 20px;
+    color: var(--primary-color);
+    flex-shrink: 0;
+  }
+  
+  @media (max-width: 768px) {
+    .services {
+      padding: var(--spacing-lg) 0;
+    }
+    
+    .services-grid {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    
+    .service-card {
+      padding: 2rem;
+    }
+  }
+</style>

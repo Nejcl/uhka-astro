@@ -1,0 +1,258 @@
+---
+interface Props {
+  lang?: string;
+  t?: (key: string) => string;
+}
+
+const { lang = 'sl', t = (key: string) => key } = Astro.props;
+
+const pricingPlans = [
+  {
+    nameKey: 'pricing.plan1.name',
+    descriptionKey: 'pricing.plan1.description',
+    priceKey: 'pricing.plan1.price',
+    unitKey: 'pricing.plan1.unit',
+    badgeKey: 'pricing.plan1.badge',
+    highlighted: true
+  },
+  {
+    nameKey: 'pricing.plan2.name',
+    descriptionKey: 'pricing.plan2.description',
+    priceKey: 'pricing.plan2.price',
+    unitKey: 'pricing.plan2.unit',
+    highlighted: false
+  },
+  {
+    nameKey: 'pricing.plan3.name',
+    descriptionKey: 'pricing.plan3.description',
+    priceKey: 'pricing.plan3.price',
+    unitKey: 'pricing.plan3.unit',
+    highlighted: false
+  }
+];
+---
+
+<section class="pricing" id="cenik">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="fade-in-up">{t('pricing.title')}</h2>
+      <p class="section-subtitle fade-in-up">
+        {t('pricing.subtitle')} <a href="#storitve">{t('pricing.subtitleLink')}</a>.
+      </p>
+    </div>
+    
+    <div class="pricing-grid">
+      {pricingPlans.map((plan, index) => (
+        <div class={`pricing-card fade-in-up ${plan.highlighted ? 'highlighted' : ''}`} 
+             style={`animation-delay: ${index * 0.1}s;`}>
+          {plan.highlighted && <div class="badge">{t(plan.badgeKey)}</div>}
+          <div class="pricing-header">
+            <h3>{t(plan.nameKey)}</h3>
+            <p class="pricing-description">{t(plan.descriptionKey)}</p>
+          </div>
+          <div class="pricing-price">
+            <span class="price">{t(plan.priceKey)}</span>
+            <span class="unit">{t(plan.unitKey)}</span>
+          </div>
+          <a href="#kontakt" class={`btn ${plan.highlighted ? 'btn-primary' : 'btn-secondary'}`}>
+            {t('pricing.cta')}
+          </a>
+        </div>
+      ))}
+    </div>
+    
+    <div class="pricing-note">
+      <p>
+        {t('pricing.note')}
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pricing {
+    padding: var(--spacing-xl) 0;
+    background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 100%);
+  }
+  
+  .section-header {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+  }
+  
+  .section-header h2 {
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    margin-bottom: 1rem;
+  }
+  
+  .section-subtitle {
+    font-size: 1.25rem;
+    color: var(--text-muted);
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  
+  .section-subtitle a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.3s ease;
+  }
+  
+  .section-subtitle a:hover {
+    border-bottom-color: var(--primary-color);
+  }
+  
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .pricing-card {
+    background: white;
+    padding: 2.5rem;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-base);
+    border: 2px solid transparent;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .pricing-card:hover {
+    transform: translateY(-12px);
+    box-shadow: var(--shadow-xl);
+    border-color: rgba(102, 126, 234, 0.3);
+  }
+  
+  .pricing-card.highlighted {
+    border-color: var(--primary-color);
+    box-shadow: var(--shadow-lg);
+    transform: scale(1.05);
+  }
+  
+  .pricing-card.highlighted:hover {
+    transform: scale(1.05) translateY(-12px);
+  }
+  
+  .badge {
+    position: absolute;
+    top: -12px;
+    right: 20px;
+    background: var(--primary-gradient);
+    color: white;
+    padding: 0.5rem 1.5rem;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    box-shadow: var(--shadow-md);
+  }
+  
+  .pricing-header {
+    margin-bottom: 2rem;
+  }
+  
+  .pricing-header h3 {
+    font-size: 1.75rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-dark);
+  }
+  
+  .pricing-description {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin: 0;
+  }
+  
+  .pricing-price {
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 2px solid rgba(0, 0, 0, 0.05);
+  }
+  
+  .price {
+    display: block;
+    font-family: 'Outfit', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.25rem;
+  }
+  
+  .unit {
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+  
+  .pricing-features {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2rem 0;
+    flex-grow: 1;
+  }
+  
+  .pricing-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.75rem 0;
+    color: var(--text-dark);
+  }
+  
+  .pricing-features svg {
+    width: 20px;
+    height: 20px;
+    color: var(--primary-color);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  
+  .pricing-card .btn {
+    width: 100%;
+    text-align: center;
+    margin-top: auto;
+  }
+  
+  .pricing-note {
+    text-align: center;
+    margin-top: var(--spacing-lg);
+    padding: 2rem;
+    background: rgba(102, 126, 234, 0.05);
+    border-radius: var(--radius-md);
+  }
+  
+  .pricing-note p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin: 0;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  @media (max-width: 968px) {
+    .pricing {
+      padding: var(--spacing-lg) 0;
+    }
+    
+    .pricing-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    
+    .pricing-card.highlighted {
+      transform: scale(1);
+    }
+    
+    .pricing-card.highlighted:hover {
+      transform: translateY(-12px);
+    }
+  }
+</style>

@@ -1,0 +1,33 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navigation from '../../components/Navigation.astro';
+import Hero from '../../components/Hero.astro';
+import About from '../../components/About.astro';
+import Services from '../../components/Services.astro';
+import Pricing from '../../components/Pricing.astro';
+import Contact from '../../components/Contact.astro';
+import { useTranslations } from '../../i18n/utils';
+
+const lang = 'en';
+const t = useTranslations(lang);
+---
+
+<Layout 
+  title="UHKA - Professional Cleaning | Ljubljana and surroundings"
+  description="Family business for professional cleaning in Ljubljana and surroundings. Since 1992, we have been providing quality cleaning services with eco-friendly products."
+>
+  <Navigation lang={lang} t={t} />
+  <main>
+    <Hero lang={lang} t={t} />
+    <About lang={lang} t={t} />
+    <Services lang={lang} t={t} />
+    <Pricing lang={lang} t={t} />
+    <Contact lang={lang} t={t} />
+  </main>
+</Layout>
+
+<style>
+  main {
+    position: relative;
+  }
+</style>
